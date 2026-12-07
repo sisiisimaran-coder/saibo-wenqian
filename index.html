@@ -51,7 +51,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .home-start:active{opacity:.85}
 .home-foot{text-align:center;padding-bottom:6px}
 .home-foot .disc{font-size:12px;color:#999;line-height:1.7}
-.deploy-link{font-size:12px;color:#9a7b4f;min-height:36px;padding:8px 14px;text-decoration:underline;text-underline-offset:3px}
 /* 问事 */
 .ask-body{margin:auto 0;width:100%}
 .role-row{display:flex;gap:10px;margin:10px 0}
@@ -126,14 +125,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .yiji .body{margin-top:4px;line-height:1.7;font-size:15px}
 .result-question{text-align:center;margin-top:12px}
 .result-disc{text-align:center;font-size:12px;color:#999;line-height:1.7;margin-top:14px}
-/* 部署说明 */
-.deploy h2{font-family:"Songti SC","STSong","SimSun",serif;font-size:20px;margin:6px 0 4px}
-.deploy h3{font-size:16px;margin:22px 0 6px}
-.deploy p,.deploy li{font-size:14px;line-height:1.85;color:#444}
-.deploy p{margin:6px 0}
-.deploy ol,.deploy ul{margin:6px 0;padding-left:22px}
-.deploy a{color:#9a7b4f;word-break:break-all}
-.deploy pre{background:#faf7f0;border:1px solid #eadfce;border-radius:8px;padding:12px;font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-all;margin:8px 0;color:#555}
 /* toast / modal */
 .toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.78);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;line-height:1.6;text-align:center;max-width:84vw;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
 .toast.show{opacity:1}
@@ -166,7 +157,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     </div>
     <div class="home-foot">
       <div class="disc">本页为吕祖灵签在线娱乐工具，签文结果仅供娱乐参考，不作决策依据。</div>
-      <button class="deploy-link" id="deployLink">部署说明</button>
     </div>
   </section>
 
@@ -248,49 +238,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     <div class="result-disc">签文结果仅供娱乐参考，不作决策依据。</div>
   </section>
 
-  <!-- 部署说明 -->
-  <section class="screen deploy" id="s-deploy">
-    <button class="backbtn" data-back="home" aria-label="返回">‹</button>
-    <h2>部署说明</h2>
-    <p>这是纯静态 H5，没有服务器和数据库。部署就是把下面整个文件夹放到一个静态网站托管服务上，拿到网址就能发给别人打开。</p>
-    <pre>saibo-wenqian-h5/
-├─ index.html        ← 首页，必须在根目录
-└─ assets/           ← 不要改名，不要漏传
-   ├─ three.min.js   （3D 引擎）
-   ├─ models.js      （圣杯、签筒 3D 模型）
-   ├─ lots.js        （100 支签文）
-   └─ 音效与图片</pre>
-    <h3>方法一：Netlify Drop（最简单，免费）</h3>
-    <ol>
-      <li>先注册并登录 Netlify（没登录直接拖，链接会有临时密码、还会过期）。</li>
-      <li>打开 <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a>。</li>
-      <li>把整个文件夹（或它的 zip）拖进页面中间的区域。</li>
-      <li>等几十秒，页面会给出一个 <b>xxx.netlify.app</b> 网址，手机打开能用就部署好了。</li>
-      <li>以后更新：进这个项目的页面，在 Production deploys 区域把新文件夹再拖一次即可。</li>
-    </ol>
-    <h3>方法二：腾讯云 EdgeOne Pages（国内访问）</h3>
-    <ol>
-      <li>打开 <a href="https://pages.edgeone.ai" target="_blank" rel="noopener">pages.edgeone.ai</a>，注册并登录腾讯云账号（未注册生成的链接只有 1 小时有效；中国境内需要注册登录才能拿到域名）。</li>
-      <li>创建 Pages 项目，选择上传文件夹 / zip，把整个文件夹传上去。</li>
-      <li>部署完成后会给出默认域名；有自己的域名可以在控制台里绑定。</li>
-    </ol>
-    <h3>方法三：Cloudflare Pages</h3>
-    <ol>
-      <li>登录 Cloudflare 控制台，进 Workers &amp; Pages。</li>
-      <li>选 Create application → Drag and drop your files，填项目名，把文件夹拖进去。</li>
-      <li>点 Deploy site，得到 <b>xxx.pages.dev</b> 网址。</li>
-    </ol>
-    <h3>注意事项</h3>
-    <ul>
-      <li><b>不要只传 index.html</b>：3D 模型、签文库、音效都在 assets 里，漏传或改名都会白屏 / 没声音。</li>
-      <li>「一人一日一签」记录在访客自己浏览器的本地存储里，换手机、换浏览器、清缓存都会重置；要跨设备严格防重复，需要另加后端账号系统。</li>
-      <li>问事页填的姓名、生辰、住址、所问之事只存在访客手机本地，不会上传到任何服务器。</li>
-      <li>在微信里打开时，平台默认域名偶尔会被拦截提示；绑定自己的域名会稳一些。用国内服务器的域名通常需要先备案，按托管商控制台的提示办。</li>
-      <li>本版没有内置广告和支付；要接广告联盟或打赏，需要另外接入。</li>
-      <li>正式对外前，可以把首页底部这个「部署说明」入口去掉。</li>
-    </ul>
-    <button class="ghostbtn" data-back="home">回大殿</button>
-  </section>
 
 </div>
 <div class="toast" id="toast" aria-live="polite"></div>
@@ -313,6 +260,37 @@ if(!String.prototype.padStart){String.prototype.padStart=function(n,c){var s=Str
 function $(id){return document.getElementById(id);}
 function cnNum(n){var d=['','一','二','三','四','五','六','七','八','九'];if(n===100)return '一百';var t=Math.floor(n/10),o=n%10;if(t===0)return d[o];if(t===1)return '十'+d[o];return d[t]+'十'+d[o];}
 function lotNoText(n){return '第'+cnNum(n)+'签';}
+/* 带链接分享：链接 = 正式站域名 + /?lot=签号，朋友点开直达同一支签。
+   不读当前页面地址：在预览/沙盒里那是内部网址，分享出去打不开。 */
+function lotShareUrl(n){
+  return 'https://saibo-wenqian.sisiisimaran.workers.dev/?lot='+n;
+}
+/* 结果页显示时把网址改成 ?lot=签号，微信右上角“...”分享出去也是这支签；
+   回大殿时去掉参数，刷新不会又跳回签文。相对路径写法在正式站即 /?lot=签号。 */
+function syncLotUrl(n){
+  try{window.history.replaceState(null,'',n?('?lot='+n):window.location.pathname);}catch(e){}
+}
+/* 读网址里的签号：?lot=42，也兼容 ?lot=第42签 / ?lot=第四十二签 */
+function parseLotParam(){
+  var raw='';
+  try{raw=new URLSearchParams(window.location.search).get('lot')||'';}catch(e){
+    var m=/[?&]lot=([^&]*)/.exec(window.location.search||'');
+    if(m){try{raw=decodeURIComponent(m[1]);}catch(e2){raw=m[1];}}
+  }
+  var digits=/\d+/.exec(raw);
+  if(digits)return parseInt(digits[0],10);
+  var cn={'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
+  var s=raw.replace(/[第签\s]/g,'');
+  if(s==='一百')return 100;
+  var ti=s.indexOf('十');
+  if(ti>=0){
+    var t=ti===0?1:cn[s.charAt(ti-1)];
+    var o=ti===s.length-1?0:cn[s.charAt(ti+1)];
+    if(t&&o!==undefined)return t*10+o;
+    return 0;
+  }
+  return cn[s]||0;
+}
 function todayStr(){var d=new Date(),p=function(x){return String(x).padStart(2,'0');};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
 function clamp(v,lo,hi){return v<lo?lo:(v>hi?hi:v);}
 /* 本地存储（与小程序一致的 key）：每日一签、问事会话、静音开关。
@@ -353,7 +331,7 @@ var currentScreen='home';
 var resultLot=0,resultReadonly=false;
 function showScreen(name){
   currentScreen=name;
-  ['home','ask','cup1','draw','cup2','result','deploy'].forEach(function(s){
+  ['home','ask','cup1','draw','cup2','result'].forEach(function(s){
     $('s-'+s).classList.toggle('active',s===name);
   });
   window.scrollTo(0,0);
@@ -381,7 +359,6 @@ $('startBtn').addEventListener('click',function(){
   if(d){showResult(d.lot,true);return;}
   showScreen('ask');
 });
-$('deployLink').addEventListener('click',function(){showScreen('deploy');});
 /* ============ 问事 ============ */
 var TIMES=['子时','丑时','寅时','卯时','辰时','巳时','午时','未时','申时','酉时','戌时','亥时','时辰不详'];
 (function(){
@@ -956,7 +933,7 @@ function splitPoem(poem){
 }
 function showResult(lotId,readonly){
   var row=(window.LOTS||[])[lotId-1];
-  if(!row){toast('签文不存在');showScreen('home');return;}
+  if(!row){toast('签文不存在');syncLotUrl(0);showScreen('home');return;}
   resultLot=lotId;resultReadonly=!!readonly;
   var grade=row[0],title=row[1];
   $('rTitle').textContent=lotNoText(lotId)+' · '+title;
@@ -976,19 +953,20 @@ function showResult(lotId,readonly){
   $('rQuestion').textContent=(!readonly&&flow.question)?'所问：'+flow.question:'';
   $('resultHomeBtn').textContent=readonly?'我也求一签':'今日已求 · 回大殿';
   if(!readonly)setDaily(lotId);
+  syncLotUrl(lotId);
   showScreen('result');
   sound.play('result');
 }
-$('resultHomeBtn').addEventListener('click',function(){showScreen('home');});
+$('resultHomeBtn').addEventListener('click',function(){syncLotUrl(0);showScreen('home');});
 $('shareBtn').addEventListener('click',function(){
   var row=(window.LOTS||[])[resultLot-1];
   if(!row)return;
-  var text='我在赛博吕祖灵签求得'+lotNoText(resultLot)+' · '+row[1]+'（'+row[0]+'）';
+  var text='我在赛博吕祖灵签求得'+lotNoText(resultLot)+' · '+row[1]+'（'+row[0]+'）\n'+lotShareUrl(resultLot);
   if(navigator.share){
     navigator.share({title:'赛博问签 · 吕祖灵签',text:text}).catch(function(){});
     return;
   }
-  function copied(){toast('已复制签文，可粘贴发送给朋友');}
+  function copied(){toast('已复制签文和链接，可粘贴发送给朋友');}
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(copied).catch(function(){toast(text,3000);});
   }else{
@@ -1011,10 +989,9 @@ window.addEventListener('resize',function(){
   cupStage1.resize();cupStage2.resize();tubeViewer.resize();
 });
 (function init(){
-  var lot=0;
-  try{lot=parseInt(new URLSearchParams(window.location.search).get('lot')||'0',10);}catch(e){}
+  var lot=parseLotParam();
   if(lot>=1&&lot<=100){showResult(lot,true);}
-  else{showScreen('home');}
+  else{if(/[?&]lot=/.test(window.location.search||''))syncLotUrl(0);showScreen('home');}
   /* 空闲时预加载 3D 模型，进掷杯/摇签页时直接淡入 */
   var preload=function(){loadCupModel().catch(function(){});loadTubeModel().catch(function(){});};
   if(window.requestIdleCallback)requestIdleCallback(preload,{timeout:2500});
